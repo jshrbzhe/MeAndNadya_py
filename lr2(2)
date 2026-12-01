@@ -1,0 +1,196 @@
+# 1 задача
+def task_1():
+    n = int(input("Введите число n: "))
+    total = 0
+    i = 1
+    while i <= n:
+        total += i
+        i += 1
+    print(total)
+
+
+# 2 задача
+def task_2():
+    n = int(input("Введите число: "))
+    i = 1
+    while i <= 10:
+        print(f"{n} * {i} = {n * i}")
+        i += 1
+
+
+# 3 задача
+def task_3():
+    text = input("Введите текст: ")
+    letters = 0
+    digits = 0
+    punctuation = 0
+    spaces = 0
+    punctuation_chars = ".,!?:;"
+    i = 0
+    while i < len(text):
+        char = text[i]
+        if char.isalpha():
+            letters += 1
+        elif char.isdigit():
+            digits += 1
+        elif char in punctuation_chars:
+            punctuation += 1
+        elif char == " ":
+            spaces += 1
+        i += 1
+    print(f"букв = {letters}")
+    print(f"цифр = {digits}")
+    print(f"знаков препинания = {punctuation}")
+    print(f"пробелов = {spaces}")
+
+
+# 4 задача
+def task_4():
+    n = int(input("Введите высоту пирамиды: "))
+    row = 1
+    while row <= n:
+        column = 1
+        line = ""
+        while column <= n - row:
+            line += " "
+            column += 1
+        column = 1
+        while column <= row:
+            line += str(column)
+            column += 1
+        column = row - 1
+        while column >= 1:
+            line += str(column)
+            column -= 1
+        print(line)
+        row += 1
+
+
+# 5 задача
+def task_5():
+    count = int(input("Сколько чисел вы хотите ввести? "))
+    numbers = []
+    i = 1
+    while i <= count:
+        number = float(input(f"Введите число {i}: "))
+        numbers.append(number)
+        i += 1
+
+    maximum = numbers[0]
+    minimum = numbers[0]
+    total = 0
+    i = 0
+    while i < count:
+        if numbers[i] > maximum:
+            maximum = numbers[i]
+        if numbers[i] < minimum:
+            minimum = numbers[i]
+        total += numbers[i]
+        i += 1
+
+    average = total / count
+    above_average = 0
+    i = 0
+    while i < count:
+        if numbers[i] > average:
+            above_average += 1
+        i += 1
+
+    print("Результаты:")
+    print(f"Максимальное: {int(maximum) if maximum.is_integer() else maximum}")
+    print(f"Минимальное: {int(minimum) if minimum.is_integer() else minimum}")
+    print(f"Среднее: {average}")
+    print(f"Чисел больше среднего: {above_average}")
+
+
+# 6 задача
+def task_6():
+    n = int(input("Введите число n: "))
+    if n <= 0:
+        print("Число n должно быть положительным")
+        return
+
+    matrix = [[0] * n for _ in range(n)]
+    center = n // 2
+    x = center
+    y = center
+    number = 1
+    matrix[y][x] = number
+
+    if n == 1:
+        print(1)
+        return
+
+    dx = 1
+    dy = 0
+    step = 1
+    while number < n * n:
+        moved = 0
+        while moved < step and number < n * n:
+            x += dx
+            y += dy
+            number += 1
+            matrix[y][x] = number
+            moved += 1
+
+        dx, dy = 0, 1
+        moved = 0
+        while moved < step and number < n * n:
+            x += dx
+            y += dy
+            number += 1
+            matrix[y][x] = number
+            moved += 1
+
+        step += 1
+        dx, dy = -1, 0
+        moved = 0
+        while moved < step and number < n * n:
+            x += dx
+            y += dy
+            number += 1
+            matrix[y][x] = number
+            moved += 1
+
+        dx, dy = 0, -1
+        moved = 0
+        while moved < step and number < n * n:
+            x += dx
+            y += dy
+            number += 1
+            matrix[y][x] = number
+            moved += 1
+
+        step += 1
+        dx, dy = 1, 0
+
+    width = len(str(n * n))
+    row = 0
+    while row < n:
+        line = ""
+        column = 0
+        while column < n:
+            if column > 0:
+                line += " "
+            line += str(matrix[row][column]).rjust(width)
+            column += 1
+        print(line)
+        row += 1
+
+
+print("Выберите задачу от 1 до 6:")
+choice = input()
+
+tasks = {
+    "1": task_1,
+    "2": task_2,
+    "3": task_3,
+    "4": task_4,
+    "5": task_5,
+    "6": task_6,
+}
+
+if choice in tasks:
+    tasks[choice]()
+else:
+    print("Такой задачи нет")
