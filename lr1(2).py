@@ -1,140 +1,120 @@
-from random import randint
-
-
-# 1 задача
-def task_1():
-    number = int(input("Введите положительное целое число: "))
-    total = 0
-
-    while number > 0:
-        total += number % 10
-        number //= 10
-
-    print(total)
-
-
-# 2 задача
-def task_2():
+# задание 1
+def create_counter():
     count = 0
 
-    while True:
-        number = int(input("Введите число: "))
-        if number == 0:
-            break
+    def counter():
+        nonlocal count
         count += 1
+        return count
 
-    print(count)
-
-
-# 3 задача
-def task_3():
-    text = input("Введите строку: ").lower()
-    normalized = ""
-    index = 0
-
-    while index < len(text):
-        if not text[index].isspace():
-            normalized += text[index]
-        index += 1
-
-    left = 0
-    right = len(normalized) - 1
-    is_palindrome = True
-
-    while left < right:
-        if normalized[left] != normalized[right]:
-            is_palindrome = False
-            break
-        left += 1
-        right -= 1
-
-    if is_palindrome:
-        print("Да, это палиндром")
-    else:
-        print("Нет, это не палиндром")
+    return counter
 
 
-# 4 задача
-def task_4():
-    random_number = randint(1, 100)
-
-    while True:
-        guess = int(input("Введите число от 1 до 100: "))
-        if guess > random_number:
-            print("Меньше")
-        elif guess < random_number:
-            print("Больше")
-        else:
-            print("Угадал!")
-            break
+counter = create_counter()
+print(counter())
+print(counter())
+print(counter())
 
 
-# 5 задача
-def task_5():
-    text = input("Введите строку: ")
-    vowels = "аеёиоуыэюяaeiou"
-    result = ""
-    index = 0
+# задание 2
+def make_bold(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        return f"<b>{func(*args, **kwargs)}</b>"
 
-    while index < len(text):
-        if text[index].lower() not in vowels:
-            result += text[index]
-        index += 1
-
-    print(result)
+    return wrapper
 
 
-# 6 задача
-def task_6():
-    symbol = input("Символ: ")
-    height = int(input("Высота: "))
-    width = int(input("Ширина: "))
-    row = 0
-
-    while row < height:
-        column = 0
-        line = ""
-        while column < width:
-            line += symbol
-            column += 1
-        print(line)
-        row += 1
+@make_bold
+def get_text():
+    return "Hello, World!"
 
 
-# 7 задача
-def task_7():
-    symbol = input("Символ: ")
-    height = int(input("Высота: "))
-    width = int(input("Ширина: "))
-    row = 0
-
-    while row < height:
-        column = 0
-        line = ""
-        while column < width:
-            if row == 0 or row == height - 1 or column == 0 or column == width - 1:
-                line += symbol
-            else:
-                line += " "
-            column += 1
-        print(line)
-        row += 1
+print(get_text())
 
 
-print("Выберите задачу от 1 до 7:")
-choice = input()
+# задание 3
+def logger(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"Вызов функции {func.__name__} с аргументами: {args} {kwargs}")
+        result = func(*args, **kwargs)
+        print(f"Результат: {result}")
+        return result
 
-tasks = {
-    "1": task_1,
-    "2": task_2,
-    "3": task_3,
-    "4": task_4,
-    "5": task_5,
-    "6": task_6,
-    "7": task_7,
-}
+    return wrapper
 
-if choice in tasks:
-    tasks[choice]()
-else:
-    print("Такой задачи нет")
+
+@logger
+def add(a, b):
+    return a + b
+
+
+add(5, 10)
+
+
+# задание 4
+def timer(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        elapsed = time.time() - start
+        print(f"Время выполнения функции {func.__name__}: {elapsed:.4f} сек")
+        return result
+
+    return wrapper
+
+
+@timer
+def slow_func():
+    for _ in range(1000000):
+        pass
+
+
+slow_func()
+
+
+# задание 5
+def safe_exec(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except ZeroDivisionError:
+            print("Ошибка: Деление на ноль!")
+            return 0
+
+    return wrapper
+
+
+@safe_exec
+def divide(a, b):
+    return a / b
+
+
+print(f"Результат 1: {divide(10, 2)}")
+print(f"Результат 2: {divide(5, 0)}")
+
+
+# задание 6*
+def repeat(n):
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            result = None
+            for _ in range(n):
+                result = func(*args, **kwargs)
+            return result
+
+        return wrapper
+
+    return decorator
+
+
+@repeat(3)
+def greet(name):
+    print(f"Привет, {name}!")
+
+
+greet("Вася")
